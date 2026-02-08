@@ -7,6 +7,8 @@ import { StatsGrid } from "@/components/dashboard/stats-grid";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DataTable } from "@/components/data-table";
 import { AlertCircle, Loader2, Upload } from "lucide-react";
 import Link from "next/link";
 import type { AnalysisResult } from "@/lib/types";
@@ -100,11 +102,22 @@ export default function AnalyzePage() {
         <>
           <p className="text-muted-foreground">{result.summary}</p>
           <StatsGrid stats={result.stats} />
-          <div className="grid gap-4 md:grid-cols-2">
-            {result.charts.map((chart, i) => (
-              <ChartRenderer key={i} config={chart} />
-            ))}
-          </div>
+          <Tabs defaultValue="charts">
+            <TabsList>
+              <TabsTrigger value="charts">Charts</TabsTrigger>
+              <TabsTrigger value="data">Raw Data</TabsTrigger>
+            </TabsList>
+            <TabsContent value="charts">
+              <div className="grid gap-4 md:grid-cols-2">
+                {result.charts.map((chart, i) => (
+                  <ChartRenderer key={i} config={chart} />
+                ))}
+              </div>
+            </TabsContent>
+            <TabsContent value="data">
+              <DataTable data={rows} />
+            </TabsContent>
+          </Tabs>
           <div className="flex gap-2">
             <Button asChild variant="outline">
               <Link href="/query">Ask Questions</Link>
