@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/data-table";
+import { ExportCSVButton } from "@/components/export-button";
 import { AlertCircle, Loader2, Upload } from "lucide-react";
 import Link from "next/link";
 import type { AnalysisResult } from "@/lib/types";
@@ -119,6 +120,7 @@ export default function AnalyzePage() {
             </TabsContent>
           </Tabs>
           <div className="flex gap-2">
+            <ExportCSVButton data={rows} filename={`${meta.name}-export.csv`} />
             <Button asChild variant="outline">
               <Link href="/query">Ask Questions</Link>
             </Button>
