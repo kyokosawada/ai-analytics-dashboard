@@ -1,0 +1,69 @@
+{
+  "summary": "Sales dataset covering Jan-Jun 2025 across 7 products in 4 regions. Total revenue of $232,850 with strong growth in Software category. North and East regions lead in volume.",
+  "stats": [
+    { "label": "Total Revenue", "value": "$232,850", "description": "Combined revenue across all products and regions" },
+    { "label": "Total Units Sold", "value": "3,024", "description": "Total units moved across all categories" },
+    { "label": "Avg Order Revenue", "value": "$4,851", "description": "Average revenue per transaction" },
+    { "label": "Top Category", "value": "Software", "description": "Highest margin category at 87% gross margin" },
+    { "label": "Top Region", "value": "North", "description": "Highest total revenue by region" },
+    { "label": "Profit Margin", "value": "42%", "description": "Overall gross margin across all products" }
+  ],
+  "charts": [
+    {
+      "type": "bar",
+      "title": "Revenue by Region",
+      "description": "Total revenue breakdown across four sales regions",
+      "xKey": "region",
+      "yKeys": ["revenue"],
+      "data": [
+        { "region": "North", "revenue": 65060 },
+        { "region": "South", "revenue": 52890 },
+        { "region": "East", "revenue": 64210 },
+        { "region": "West", "revenue": 50690 }
+      ]
+    },
+    {
+      "type": "line",
+      "title": "Monthly Revenue Trend",
+      "description": "Revenue growth trajectory over 6 months",
+      "xKey": "month",
+      "yKeys": ["revenue", "cost"],
+      "data": [
+        { "month": "Jan", "revenue": 30330, "cost": 13826 },
+        { "month": "Feb", "revenue": 36280, "cost": 18716 },
+        { "month": "Mar", "revenue": 39470, "cost": 19951 },
+        { "month": "Apr", "revenue": 41510, "cost": 20439 },
+        { "month": "May", "revenue": 43550, "cost": 20175 },
+        { "month": "Jun", "revenue": 41710, "cost": 17300 }
+      ]
+    },
+    {
+      "type": "pie",
+      "title": "Sales by Category",
+      "description": "Revenue distribution across product categories",
+      "xKey": "category",
+      "yKeys": ["revenue"],
+      "data": [
+        { "category": "Electronics", "revenue": 99360 },
+        { "category": "Software", "revenue": 83260 },
+        { "category": "Furniture", "revenue": 50230 }
+      ]
+    },
+    {
+      "type": "bar",
+      "title": "Top Products by Revenue",
+      "description": "Revenue contribution of each product",
+      "xKey": "product",
+      "yKeys": ["revenue", "cost"],
+      "data": [
+        { "product": "Office Suite", "revenue": 51310, "cost": 7330 },
+        { "product": "Monitor 4K", "revenue": 52200, "cost": 34800 },
+        { "product": "Cloud Storage", "revenue": 31950, "cost": 5325 },
+        { "product": "Widget Pro", "revenue": 31000, "cost": 18600 },
+        { "product": "Standing Desk", "revenue": 42600, "cost": 28400 },
+        { "product": "Gadget Max", "revenue": 18660, "cost": 9952 },
+        { "product": "Desk Chair", "revenue": 27000, "cost": 16200 }
+      ]
+    }
+  ]
+}
