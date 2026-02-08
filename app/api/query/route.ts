@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ai, MODEL } from "@/lib/gemini";
 import { queryResultSchema } from "@/lib/schemas";
-import { zodToJsonSchema } from "zod-to-json-schema";
+import { z } from "zod";
 
 export const maxDuration = 60;
 
@@ -34,7 +34,7 @@ Base your answer on the actual data provided. If the data is insufficient, say s
       contents: prompt,
       config: {
         responseMimeType: "application/json",
-        responseJsonSchema: zodToJsonSchema(queryResultSchema),
+        responseJsonSchema: z.toJSONSchema(queryResultSchema),
       },
     });
 

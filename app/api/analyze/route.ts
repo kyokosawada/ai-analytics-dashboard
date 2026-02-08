@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ai, MODEL } from "@/lib/gemini";
 import { analysisResultSchema } from "@/lib/schemas";
-import { zodToJsonSchema } from "zod-to-json-schema";
+import { z } from "zod";
 
 export const maxDuration = 60;
 
@@ -33,7 +33,7 @@ Use descriptive titles. Pick chart types that best represent each insight.`;
       contents: prompt,
       config: {
         responseMimeType: "application/json",
-        responseJsonSchema: zodToJsonSchema(analysisResultSchema),
+        responseJsonSchema: z.toJSONSchema(analysisResultSchema),
       },
     });
 

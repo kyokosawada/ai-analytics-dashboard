@@ -6,7 +6,7 @@ export const chartConfigSchema = z.object({
   description: z.string().describe("One sentence explaining the chart"),
   xKey: z.string().describe("Key for x-axis from the data"),
   yKeys: z.array(z.string()).describe("Keys for y-axis values"),
-  data: z.array(z.record(z.union([z.string(), z.number()]))).describe("Aggregated data for the chart, max 20 rows"),
+  data: z.array(z.record(z.string(), z.union([z.string(), z.number()]))).describe("Aggregated data for the chart, max 20 rows"),
 });
 
 export const analysisResultSchema = z.object({
