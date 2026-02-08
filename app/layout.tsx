@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "next-themes";
 import { Nav } from "@/components/nav";
 import { DemoBanner } from "@/components/demo-banner";
 import { DatasetProvider } from "@/lib/dataset-store";
@@ -27,13 +28,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
-        <DatasetProvider>
-          <DemoBanner />
-          <Nav />
-          <main className="container mx-auto px-4 py-6">{children}</main>
-        </DatasetProvider>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <DatasetProvider>
+            <DemoBanner />
+            <Nav />
+            <main className="container mx-auto px-4 py-6">{children}</main>
+          </DatasetProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
